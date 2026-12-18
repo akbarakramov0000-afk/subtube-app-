@@ -1,0 +1,6 @@
+{
+  "name": "SubTube",
+  "description": "YouTube video subtitrlarini tahrirlash, AI bilan tarjima qilish va SRT/VTT/TXT formatda eksport qilish ilovasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

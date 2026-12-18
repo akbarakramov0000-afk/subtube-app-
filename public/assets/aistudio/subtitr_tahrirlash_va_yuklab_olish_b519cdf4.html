@@ -1,0 +1,596 @@
+<!DOCTYPE html><html lang="uz"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubTube — Subtitr Tahrirlash va Eksport</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#A51616',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C8322B',
+        'light-on-primary-container': '#FFE8E5',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#532200',
+        'light-tertiary': '#00597C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DCF0FF',
+        'light-on-tertiary-container': '#00344A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1917',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F5F2F1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF8F7',
+        'light-surface-container': '#F4F0EF',
+        'light-surface-container-high': '#ECE7E5',
+        'light-surface-container-highest': '#E4DDDB',
+        'light-on-surface': '#1C1917',
+        'light-surface-variant': '#F4F0EF',
+        'light-on-surface-variant': '#57534E',
+        'light-outline': '#78716C',
+        'light-outline-variant': '#E7E5E4',
+        'light-inverse-surface': '#1C1917',
+        'light-inverse-on-surface': '#FAFAF9',
+        'light-inverse-primary': '#FFB4AB',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690004',
+        'dark-primary-container': '#C8322B',
+        'dark-on-primary-container': '#FFE8E5',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#7FD0FF',
+        'dark-on-tertiary': '#00344A',
+        'dark-tertiary-container': '#00739E',
+        'dark-on-tertiary-container': '#DCF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161413',
+        'dark-on-background': '#F5F2F1',
+        'dark-surface': '#161413',
+        'dark-surface-dim': '#161413',
+        'dark-surface-bright': '#3D3836',
+        'dark-surface-container-lowest': '#110F0E',
+        'dark-surface-container-low': '#1E1B1A',
+        'dark-surface-container': '#262220',
+        'dark-surface-container-high': '#302B29',
+        'dark-surface-container-highest': '#3B3533',
+        'dark-on-surface': '#F5F2F1',
+        'dark-surface-variant': '#3B3533',
+        'dark-on-surface-variant': '#D6D3D1',
+        'dark-outline': '#A8A29E',
+        'dark-outline-variant': '#3B3533',
+        'dark-inverse-surface': '#F5F2F1',
+        'dark-inverse-on-surface': '#1C1917',
+        'dark-inverse-primary': '#B62420',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .font-arabic { font-family: 'Noto Sans Arabic', 'Geist', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar (Shell parity with YouTubePlayerSubtitles) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">subtitles</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">SubTube</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Subtitr Muharriri</span>
+        </div>
+      </div>
+
+      <!-- API Key Status Chip -->
+      <button id="open-api-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-3 py-2 transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-tertiary">
+        <span id="api-status-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">key</span>
+        <span id="api-status-label" class="font-label text-label-md" data-design-text-token="label-md">API kalit</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- 0. YouTube Link Input Card -->
+      <section aria-label="YouTube havola kiritish" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">YouTube video havolasi</span>
+          <div class="flex items-center gap-gutter-sm">
+            <div class="relative flex-1 flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">link</span>
+              <input id="yt-url-input" type="url" value="https://www.youtube.com/watch?v=aqz-KE-bpKQ" placeholder="https://youtube.com/watch?v=..." inputmode="url" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-10 pr-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <button id="load-yt-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2.5 shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-[0.98]">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Yuklash</span>
+            </button>
+          </div>
+        </label>
+      </section>
+
+      <!-- 1. Video Context & Format Export Card -->
+      <section aria-label="Subtitr eksporti" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Faol video</span>
+            <h1 id="active-video-title" class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Arabcha kundalik suhbat</h1>
+          </div>
+          <span id="cue-count-badge" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">3 qator</span>
+        </div>
+
+        <!-- Format Selector -->
+        <div class="flex items-center justify-between gap-gutter-sm pt-1">
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="Format tanlash">
+            <button type="button" data-fmt="srt" class="fmt-btn rounded-full bg-light-primary/15 text-light-primary border border-light-primary px-3 py-1.5 font-mono text-mono-sm transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm">.SRT</span>
+            </button>
+            <button type="button" data-fmt="vtt" class="fmt-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-3 py-1.5 font-mono text-mono-sm hover:bg-light-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm">.VTT</span>
+            </button>
+            <button type="button" data-fmt="txt" class="fmt-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-3 py-1.5 font-mono text-mono-sm hover:bg-light-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm">.TXT</span>
+            </button>
+          </div>
+
+          <button id="copy-export-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 shrink-0 whitespace-nowrap transition-colors duration-state-change hover:bg-light-primary-container active:scale-[0.98]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Nusxalash</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Language Filter Row -->
+      <section aria-label="Tahrirlash tili" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Tahrirlash tillari</h2>
+          <button id="add-cue-btn" type="button" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-3 py-1 hover:bg-light-surface-container-high transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Qator qo&#39;shish</span>
+          </button>
+        </div>
+
+        <div id="editor-lang-chips" class="flex flex-wrap items-center gap-gutter-xs">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- 3. Editable Subtitle Cues -->
+      <section aria-label="Subtitr qatorlari" class="flex flex-col gap-gutter-sm">
+        <div id="cue-editor-list" class="flex flex-col gap-gutter-sm">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- 4. Live Formatted Preview -->
+      <section aria-label="Eksport ko&#39;rinishi" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tayyor fayl ko&#39;rinishi</h2>
+          <span id="preview-format-badge" class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">SRT</span>
+        </div>
+        <pre id="export-preview-box" class="font-mono text-mono-sm text-light-on-surface-variant whitespace-pre-wrap break-words bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 max-h-48 overflow-y-auto"></pre>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" hidden class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-max max-w-xs rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2.5 shadow-lg flex items-center gap-2">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+    <span id="toast-text" class="font-label text-label-md" data-design-text-token="label-md">Nusxalandi</span>
+  </div>
+
+  <!-- API Key Configuration Modal -->
+  <dialog id="api-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="api-modal-title" aria-describedby="api-modal-desc" class="w-[calc(100%-32px)] max-w-md rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-lg shadow-xl backdrop:bg-light-scrim/50">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="api-modal-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">API kalit sozlamalari</h2>
+        <p id="api-modal-desc" class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Subtitrlarni AI bilan yaxshilash va tarjima qilish uchun kalit kiriting.</p>
+      </div>
+      <button id="close-api-modal-btn" type="button" aria-label="Oynani yopish" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+      <label class="flex flex-col gap-gutter-xs w-full">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">API kalit</span>
+        <input id="api-key-input" type="password" placeholder="AIzaSy... yoki sk-..." class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-3 py-2.5 font-mono text-mono-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button id="cancel-api-btn" type="button" class="rounded-full bg-light-surface-container text-light-on-surface px-gutter-md py-2.5">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Bekor qilish</span>
+      </button>
+      <button id="save-api-btn" type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Saqlash</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      const state = {
+        apiKey: safeGet('subtube_api_key') || '',
+        provider: safeGet('subtube_provider') || 'gemini',
+        format: 'srt',
+        filterLang: 'both',
+        cues: [
+          {
+            start: '00:00:00,000',
+            end: '00:00:12,000',
+            uz: "Assalomu alaykum! Bugun biz arab tilidagi asosiy iboralarni o'rganamiz.",
+            ar: 'السلام عليكم! اليوم سنتعلم العبارات الأساسية في اللغة العربية.'
+          },
+          {
+            start: '00:00:12,000',
+            end: '00:00:26,000',
+            uz: "Har bir so'zni diqqat bilan tinglang va pastdagi subtitr bilan solishtiring.",
+            ar: 'استمع بعناية إلى كل كلمة وقارنها بالترجمة في الأسفل.'
+          },
+          {
+            start: '00:00:26,000',
+            end: '00:00:45,000',
+            uz: "API kalitini ulasangiz, istalgan YouTube videosiga bir zumda tarjima qo'shiladi.",
+            ar: 'عند ربط مفتاح API، تتم إضافة الترجمة الفورية لأي فيديو على يوتيوب.'
+          }
+        ]
+      };
+
+      const chipsContainer = document.getElementById('editor-lang-chips');
+      const cueList = document.getElementById('cue-editor-list');
+      const previewBox = document.getElementById('export-preview-box');
+      const previewBadge = document.getElementById('preview-format-badge');
+      const copyBtn = document.getElementById('copy-export-btn');
+      const addCueBtn = document.getElementById('add-cue-btn');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastText = document.getElementById('toast-text');
+
+      const ytUrlInput = document.getElementById('yt-url-input');
+      const loadYtBtn = document.getElementById('load-yt-btn');
+      const activeVideoTitle = document.getElementById('active-video-title');
+      const openApiBtn = document.getElementById('open-api-btn');
+      const apiStatusIcon = document.getElementById('api-status-icon');
+      const apiStatusLabel = document.getElementById('api-status-label');
+      const apiModal = document.getElementById('api-modal');
+      const closeApiModalBtn = document.getElementById('close-api-modal-btn');
+      const cancelApiBtn = document.getElementById('cancel-api-btn');
+      const saveApiBtn = document.getElementById('save-api-btn');
+      const apiKeyInput = document.getElementById('api-key-input');
+
+      function extractYouTubeId(url) {
+        if (!url) return null;
+        const m = url.match(/(?:v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+        return m ? m[1] : null;
+      }
+
+      loadYtBtn.addEventListener('click', () => {
+        const id = extractYouTubeId(ytUrlInput.value.trim());
+        if (!id) {
+          showToast("To'g'ri YouTube havolasini kiriting");
+          return;
+        }
+        activeVideoTitle.textContent = `YouTube Video (${id})`;
+        showToast('Video havolasi yuklandi');
+      });
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { toastBanner.hidden = true; }, 2400);
+      }
+
+      function updateApiStatusUI() {
+        if (state.apiKey && state.apiKey.trim().length > 4) {
+          openApiBtn.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-success-container text-on-success-container px-3 py-2 transition-colors duration-state-change hover:opacity-90';
+          apiStatusIcon.textContent = 'check_circle';
+          apiStatusLabel.textContent = 'API ulandi';
+        } else {
+          openApiBtn.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-3 py-2 transition-colors duration-state-change hover:opacity-90';
+          apiStatusIcon.textContent = 'key';
+          apiStatusLabel.textContent = 'API kalit';
+        }
+      }
+
+      function buildExportText() {
+        return state.cues.map((c, idx) => {
+          const textLines = state.filterLang === 'uz'
+            ? c.uz
+            : state.filterLang === 'ar'
+              ? c.ar
+              : `${c.uz}\n${c.ar}`;
+
+          if (state.format === 'srt') {
+            return `${idx + 1}\n${c.start} --> ${c.end}\n${textLines}`;
+          }
+          if (state.format === 'vtt') {
+            const s = c.start.replace(',', '.');
+            const e = c.end.replace(',', '.');
+            return `${s} --> ${e}\n${textLines}`;
+          }
+          return `[${c.start.slice(3, 8)}] ${textLines}`;
+        }).join('\n\n');
+      }
+
+      function renderPreview() {
+        previewBadge.textContent = state.format.toUpperCase();
+        const header = state.format === 'vtt' ? 'WEBVTT\n\n' : '';
+        previewBox.textContent = header + buildExportText();
+      }
+
+      function renderLangChips() {
+        const opts = [
+          { id: 'both', label: "O'zbekcha + العربية" },
+          { id: 'uz', label: "Faqat O'zbekcha" },
+          { id: 'ar', label: 'Faqat العربية' }
+        ];
+        chipsContainer.innerHTML = '';
+        opts.forEach((o) => {
+          const active = state.filterLang === o.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'inline-flex items-center rounded-full bg-light-primary/15 text-light-primary border border-light-primary px-3 py-1.5 font-label text-label-md transition-colors duration-state-change'
+            : 'inline-flex items-center rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-3 py-1.5 font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change';
+          const sp = document.createElement('span');
+          sp.setAttribute('data-design-text-token', 'label-md');
+          sp.textContent = o.label;
+          btn.appendChild(sp);
+          btn.addEventListener('click', () => {
+            state.filterLang = o.id;
+            renderLangChips();
+            renderCues();
+            renderPreview();
+          });
+          chipsContainer.appendChild(btn);
+        });
+      }
+
+      function renderCues() {
+        cueList.innerHTML = '';
+        state.cues.forEach((cue, idx) => {
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-elevated');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'elevated');
+          card.className = 'w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-gutter-sm';
+
+          const ts = document.createElement('span');
+          ts.className = 'font-mono text-mono-sm text-light-primary tabular-nums';
+          ts.setAttribute('data-design-text-token', 'mono-sm');
+          ts.textContent = `${cue.start.slice(3, 8)} — ${cue.end.slice(3, 8)}`;
+
+          const num = document.createElement('span');
+          num.className = 'font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+          num.setAttribute('data-design-text-token', 'mono-sm');
+          num.textContent = `#${idx + 1}`;
+
+          top.appendChild(ts);
+          top.appendChild(num);
+          card.appendChild(top);
+
+          if (state.filterLang === 'both' || state.filterLang === 'uz') {
+            const uzLabel = document.createElement('label');
+            uzLabel.className = 'flex flex-col gap-1';
+            const uzTitle = document.createElement('span');
+            uzTitle.className = 'font-label text-label-sm text-light-on-surface-variant';
+            uzTitle.setAttribute('data-design-text-token', 'label-sm');
+            uzTitle.textContent = "O'zbekcha";
+            const uzInput = document.createElement('textarea');
+            uzInput.rows = 2;
+            uzInput.value = cue.uz;
+            uzInput.className = 'w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary';
+            uzInput.addEventListener('input', (e) => {
+              cue.uz = e.target.value;
+              renderPreview();
+            });
+            uzLabel.appendChild(uzTitle);
+            uzLabel.appendChild(uzInput);
+            card.appendChild(uzLabel);
+          }
+
+          if (state.filterLang === 'both' || state.filterLang === 'ar') {
+            const arLabel = document.createElement('label');
+            arLabel.className = 'flex flex-col gap-1';
+            const arTitle = document.createElement('span');
+            arTitle.className = 'font-label text-label-sm text-light-on-surface-variant';
+            arTitle.setAttribute('data-design-text-token', 'label-sm');
+            arTitle.textContent = 'العربية';
+            const arInput = document.createElement('textarea');
+            arInput.rows = 2;
+            arInput.dir = 'rtl';
+            arInput.value = cue.ar;
+            arInput.className = 'w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-3 py-2 font-arabic text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary';
+            arInput.addEventListener('input', (e) => {
+              cue.ar = e.target.value;
+              renderPreview();
+            });
+            arLabel.appendChild(arTitle);
+            arLabel.appendChild(arInput);
+            card.appendChild(arLabel);
+          }
+
+          cueList.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.fmt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.format = btn.getAttribute('data-fmt');
+          document.querySelectorAll('.fmt-btn').forEach((b) => {
+            const active = b.getAttribute('data-fmt') === state.format;
+            b.className = active
+              ? 'fmt-btn rounded-full bg-light-primary/15 text-light-primary border border-light-primary px-3 py-1.5 font-mono text-mono-sm transition-colors duration-state-change'
+              : 'fmt-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-3 py-1.5 font-mono text-mono-sm hover:bg-light-surface-container-high transition-colors duration-state-change';
+          });
+          renderPreview();
+        });
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const text = (state.format === 'vtt' ? 'WEBVTT\n\n' : '') + buildExportText();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          }
+        } catch (e) {}
+        showToast(`${state.format.toUpperCase()} matni nusxalandi!`);
+      });
+
+      addCueBtn.addEventListener('click', () => {
+        const nextIdx = state.cues.length;
+        const startSec = nextIdx * 15;
+        const endSec = startSec + 12;
+        const fmtTime = (s) => `00:00:${String(s).padStart(2, '0')},000`;
+        state.cues.push({
+          start: fmtTime(startSec),
+          end: fmtTime(endSec),
+          uz: 'Yangi subtitr matnini bu yerga yozing...',
+          ar: 'اكتب نص الترجمة الجديد هنا...'
+        });
+        renderCues();
+        renderPreview();
+        showToast("Yangi qator qo'shildi");
+      });
+
+      openApiBtn.addEventListener('click', () => {
+        apiKeyInput.value = state.apiKey;
+        apiModal.showModal();
+      });
+      closeApiModalBtn.addEventListener('click', () => apiModal.close());
+      cancelApiBtn.addEventListener('click', () => apiModal.close());
+      saveApiBtn.addEventListener('click', () => {
+        const val = apiKeyInput.value.trim();
+        if (!val) {
+          showToast('API kalitni kiriting');
+          return;
+        }
+        state.apiKey = val;
+        safeSet('subtube_api_key', val);
+        updateApiStatusUI();
+        apiModal.close();
+        showToast('API kalit saqlandi!');
+      });
+
+      updateApiStatusUI();
+      renderLangChips();
+      renderCues();
+      renderPreview();
+    })();
+  </script>
+
+
+</body></html>

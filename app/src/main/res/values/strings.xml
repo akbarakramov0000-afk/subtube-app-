@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">SubTube</string>
+    <string name="app_subtitle">Subtitr Muharriri</string>
+    <string name="ai_chip_ready">AI faol</string>
+    <string name="ai_chip_running">AI ishlamoqda</string>
+    <string name="youtube_section_label">YouTube video havolasi</string>
+    <string name="youtube_placeholder">https://youtube.com/watch?v=...</string>
+    <string name="btn_load">Yuklash</string>
+    <string name="active_video_label">Faol video</string>
+    <string name="cue_count_format">%1$d qator</string>
+    <string name="btn_copy">Nusxalash</string>
+    <string name="btn_save_file">Saqlash</string>
+    <string name="btn_share">Ulashish</string>
+    <string name="btn_import_file">Import</string>
+    <string name="editing_languages_title">Tahrirlash tillari</string>
+    <string name="btn_add_cue">Qator qo\'shish</string>
+    <string name="label_uzbek">O\'zbekcha</string>
+    <string name="label_arabic">العربية</string>
+    <string name="export_preview_title">Tayyor fayl ko\'rinishi</string>
+    <string name="empty_cues_title">Hozircha subtitr qatorlari yo\'q</string>
+    <string name="empty_cues_hint">Qator qo\'shing, .SRT/.VTT fayl import qiling yoki Gemini AI bilan avtomatik subtitr yarating.</string>
+    <string name="ai_sheet_title">Gemini AI Subtitr Yordamchisi</string>
+    <string name="ai_sheet_subtitle">Hech qanday API kalit kiritmasdan subtitrlarni tarjima qiling, yaxshilang yoki yangidan yarating.</string>
+    <string name="projects_sheet_title">Saqlangan videolar</string>
+    <string name="timestamp_dialog_title">Vaqt belgisini tahrirlash</string>
+    <string name="btn_cancel">Bekor qilish</string>
+    <string name="btn_save">Saqlash</string>
+    <string name="btn_undo">Bekor qilish</string>
+    <string name="cd_app_logo">SubTube logotipi</string>
+    <string name="cd_youtube_link">YouTube havola belgisi</string>
+    <string name="cd_open_projects">Saqlangan loyihalarni ochish</string>
+    <string name="cd_open_ai">AI yordamchisini ochish</string>
+    <string name="cd_delete_cue">Qatorni o\'chirish</string>
+    <string name="cd_edit_timestamp">Vaqt belgisini tahrirlash</string>
+    <string name="cd_translate_cue">Qatorni AI bilan tarjima qilish</string>
+    <string name="cd_close">Yopish</string>
+</resources>
